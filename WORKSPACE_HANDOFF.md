@@ -4,8 +4,18 @@ This file is the short operational record for resuming work after a Copilot sess
 
 ## Current Snapshot
 
+- Google My Maps export work is on `feature/google-mymaps-export`, based on
+  printable-map commit `328324f`. `print-map/export_mymaps.py` generates nine
+  self-contained KMZ layers and numbered fallback PNG icons using the printable
+  map selection. The museum KMZ automatically imported numbered icons in My
+  Maps; 24 px images were preferred to 256 px and a KML scale change had no
+  visible effect. The user reports acceptable phone performance with the full
+  imported map. The user reimported and approved the scoped essential layer,
+  which retains all 96 stations but limits hiding-zone discs to the paper
+  map's 83 stations. See `print-map/README.md` for limits and instructions.
 - Printable map and shared POI layers are being published from
   `feature/hong-kong-printable-poi-map`, based on `main` at `e1af1e2`.
+  PR #44 is open; the My Maps export is stacked on that branch.
   The latest PDF was reviewed by the user. Print-map tests, data tests, lint
   and production build passed on 2026-11-25. Review and merge the pull request
   before starting another development slice.
