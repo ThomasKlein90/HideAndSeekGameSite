@@ -6,6 +6,43 @@ off-crop golf indicators, including ten mountains, 20 libraries and 22
 hospitals, with a matching legend on page 2.
 Print at actual size, using portrait long-edge duplex; test the orientation.
 
+## Google My Maps export
+
+Generate a nine-layer import package from the same PDF selection and numbering:
+
+```powershell
+python print-map\export_mymaps.py "C:\path\new-export-folder"
+```
+
+The destination must not already exist. Import each numbered KMZ as a separate
+layer in My Maps: essentials, mountains, parks, cinemas, golf courses, museums,
+libraries, hospitals, and others (zoo, amusement parks and aquariums). My Maps
+permits ten layers; old prototype layers count towards that limit. The export
+contains 148 numbered PDF entries, including the high-speed station in the
+essentials layer, and separate fallback PNGs named with the PDF numbers.
+
+Each KMZ embeds its icons and KML styles, but My Maps may ignore embedded icons,
+styles or labels. The museum layer's 24 px icons were successfully imported and
+viewed in the My Maps web viewer; a KML scale adjustment alone did not change
+their size in that test. The user imported the map and reported acceptable
+phone performance, and approved the updated scoped essentials layer. Test
+imports in My Maps and the Google Maps mobile app before relying on them.
+If needed, assign the PNG for each marker
+manually through the marker's style menu. The icons include numbers, so disable
+duplicate map labels. Essentials retain all 96 included MTR station markers
+and show 500 m zones for the same 83 stations as the focused paper map; the
+13 excluded stations have no hiding-zone discs. They also show the nine MTR
+line geometries, the Hong Kong high-speed rail section, all 18
+district outlines, airport and West Kowloon station. District names are
+available when selecting outlines; persistent labels are not guaranteed. KML
+does not provide dashed rail styling here, so high-speed rail is solid purple.
+Interchange zones use the first included line colour. Airport and POI points
+are approximate OSM reference points, not verified entrances. Ocean Park
+aquarium uses its mapped location, rather than its shifted PDF symbol; the
+two Fanling golf entries share one approximate point and may overlap. The PDF
+crop excludes other Hong Kong-wide POIs, but all six numbered golf courses use
+their actual reference positions instead of PDF edge indicators.
+
 The museum shortlist preserves the original 13 requested venues and adds three
 from the government's [2025–26 attendance table](https://www.info.gov.hk/gia/general/202606/17/P2026061700569.htm):
 Fireboat Alexander Grantham Exhibition Gallery (83,082 visits), Hong Kong
